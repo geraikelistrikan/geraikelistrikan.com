@@ -26,6 +26,9 @@
 *.db
 *.db-journal
 
+# database backups / exports (contain data + password hashes — never commit)
+/backups/
+
 # production
 /build
 

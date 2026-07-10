@@ -68,6 +68,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "s0.bukalapak.com" },
     ],
   },
+  // NOTE: HTTP→HTTPS enforcement is done at the Cloudflare edge ("Always Use
+  // HTTPS" in the dashboard), NOT in-app. On Workers custom domains the request
+  // the worker sees is already terminated at the edge and x-forwarded-proto is
+  // unreliable, so an in-app redirect loops. HSTS (below) covers repeat visits.
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
