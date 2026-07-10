@@ -1,0 +1,43 @@
+# Cloudflare Workers config for the OpenNext build of the Next.js app.
+# Fill database_id after: npx wrangler d1 create geraikelistrikan-db
+name = "geraikelistrikan"
+main = ".open-next/worker.js"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Custom domains (the geraikelistrikan.com zone must be in this Cloudflare account).
+# Cloudflare auto-creates the DNS record + SSL certificate for each hostname, so no
+# workers.dev subdomain is required and the site is HTTPS from the first request.
+[[routes]]
+pattern = "geraikelistrikan.com"
+custom_domain = true
+
+[[routes]]
+pattern = "www.geraikelistrikan.com"
+custom_domain = true
+
+# Static assets (Next.js build output) served by the worker.
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+# Cloudflare D1 (SQLite) — the production database.
+[[d1_databases]]
+binding = "DB"
+database_name = "geraikelistrikan-db"
+database_id = "e2a9130e-ceba-456c-a93f-324eb37d80d2"
+migrations_dir = "migrations"
+
+# Cloudflare R2 — product photo uploads.
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "geraikelistrikan-uploads"
+
+# Non-secret vars. Secrets (AUTH_SECRET, SEED_KEY, DATABASE_URL, API keys) are set
+# with: npx wrangler secret put <NAME>  (see docs/DEPLOY-CLOUDFLARE.md).
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://www.geraikelistrikan.com"
+# Enables the Prisma D1 adapter (see src/lib/db.ts). Only set on Cloudflare.
+USE_D1 = "1"
+# Prisma requires DATABASE_URL to exist even with a driver adapter (value unused).
+DATABASE_URL = "file:./cf.db"

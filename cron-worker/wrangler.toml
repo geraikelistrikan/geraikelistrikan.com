@@ -1,0 +1,14 @@
+name = "geraikelistrikan-cron"
+main = "worker.js"
+compatibility_date = "2025-04-01"
+# Cron-only worker (no HTTP route) — don't publish a workers.dev URL, so deploy
+# doesn't require registering a workers.dev subdomain.
+workers_dev = false
+
+# Cloudflare Cron Triggers — must match the keys in worker.js ROUTES.
+[triggers]
+crons = ["0 */6 * * *", "0 9 * * *", "0 3 * * 1"]
+
+[vars]
+APP_URL = "https://www.geraikelistrikan.com"
+# CRON_SECRET is a secret (same value as the app): npx wrangler secret put CRON_SECRET

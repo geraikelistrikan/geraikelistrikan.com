@@ -1,65 +1,128 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Bot, GitCompare, Sparkles } from "lucide-react";
+import { Hero } from "@/components/home/hero";
+import { TrustBar } from "@/components/home/trust-bar";
+import { CategoryGrid } from "@/components/home/category-grid";
+import { CalculatorPreview } from "@/components/home/calculator-preview";
+import { ProductGrid } from "@/components/product/product-grid";
+import { ArticleCard } from "@/components/blog/article-card";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { buttonVariants } from "@/components/ui/button";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getFeaturedProducts, getTrendingProducts, getProducts, getArticles } from "@/lib/repo";
+import { itemListLd } from "@/lib/seo";
 
-export default function Home() {
+export default async function Home() {
+  const [trending, featured, products, articles] = await Promise.all([
+    getTrendingProducts(),
+    getFeaturedProducts(),
+    getProducts(),
+    getArticles(),
+  ]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <Hero />
+
+      <section className="container-page py-8">
+        <TrustBar />
+      </section>
+
+      <section className="container-page py-8">
+        <SectionHeading
+          eyebrow="Kategori"
+          title="Jelajahi Kategori Produk"
+          description="Dari proteksi, kabel, hingga panel surya — semua kebutuhan listrik dalam satu tempat."
+          href="/produk"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <CategoryGrid />
+      </section>
+
+      <section className="container-page py-8">
+        <SectionHeading
+          eyebrow="Paling Dicari"
+          title="Produk Trending"
+          description="Produk dengan penjualan dan pencarian tertinggi minggu ini."
+          href="/produk?sort=trending"
+        />
+        <ProductGrid products={trending} />
+      </section>
+
+      <section className="border-y border-border bg-card/40">
+        <div className="container-page py-12">
+          <SectionHeading
+            eyebrow="Rekomendasi"
+            title="Produk Pilihan"
+            description="Kurasi produk berkualitas dengan harga terbaik lintas marketplace."
+            href="/produk"
+          />
+          <ProductGrid products={featured} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* AI Assistant + Comparison promo */}
+      <section className="container-page py-12">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-primary/15 via-card to-card p-7">
+            <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary/20 blur-2xl" />
+            <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary text-primary-foreground">
+              <Bot className="h-6 w-6" />
+            </span>
+            <h3 className="mt-4 text-xl font-bold">Bingung pilih produk listrik?</h3>
+            <p className="mt-1.5 text-muted-foreground">
+              Tanyakan kebutuhan Anda ke Asisten AI. Dapatkan rekomendasi produk &amp; daftar belanja
+              otomatis dalam sekejap.
+            </p>
+            <Link href="/asisten-ai" className={buttonVariants({ className: "mt-5" })}>
+              <Sparkles className="h-4 w-4" /> Coba Asisten AI
+            </Link>
+          </div>
+
+          <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-accent/15 via-card to-card p-7">
+            <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-accent/20 blur-2xl" />
+            <span className="grid h-12 w-12 place-items-center rounded-xl bg-accent text-accent-foreground">
+              <GitCompare className="h-6 w-6" />
+            </span>
+            <h3 className="mt-4 text-xl font-bold">Bandingkan sebelum membeli</h3>
+            <p className="mt-1.5 text-muted-foreground">
+              Adu spesifikasi, harga, dan rating beberapa produk berdampingan untuk keputusan yang
+              tepat.
+            </p>
+            <Link
+              href="/bandingkan"
+              className={buttonVariants({ variant: "outline", className: "mt-5" })}
+            >
+              Bandingkan Produk <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="container-page py-8">
+        <SectionHeading
+          eyebrow="Alat Bantu"
+          title="Kalkulator Listrik"
+          description="Hitung kebutuhan kabel, MCB, panel surya, dan biaya listrik secara akurat & gratis."
+          href="/kalkulator"
+        />
+        <CalculatorPreview />
+      </section>
+
+      <section className="container-page py-12">
+        <SectionHeading
+          eyebrow="Edukasi"
+          title="Artikel & Panduan Terbaru"
+          description="Tips dan panduan kelistrikan dari para teknisi untuk hasil instalasi terbaik."
+          href="/blog"
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {articles.map((a) => (
+            <ArticleCard key={a.slug} article={a} />
+          ))}
+        </div>
+      </section>
+
+      <JsonLd data={itemListLd(products)} />
+    </>
   );
 }

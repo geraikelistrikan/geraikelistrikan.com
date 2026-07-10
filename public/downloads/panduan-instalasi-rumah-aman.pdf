@@ -1,0 +1,79 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 2032 >>
+stream
+0 0 0 rg
+BT /F2 20 Tf 1 0 0 1 56 800 Tm (Panduan Instalasi Listrik Rumah Aman) Tj ET
+0.45 0.45 0.45 rg
+BT /F1 10 Tf 1 0 0 1 56 784 Tm (Gerai Kelistrikan   -   geraikelistrikan.com) Tj ET
+0 0 0 rg
+BT /F2 13 Tf 1 0 0 1 56 754 Tm (1. Hitung Kebutuhan Daya) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 732 Tm (- Jumlahkan watt semua peralatan, beri cadangan +20%.) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 714 Tm (- Pilih daya PLN sesuai, mis. 1300 / 2200 / 3500 VA.) Tj ET
+0 0 0 rg
+BT /F2 13 Tf 1 0 0 1 56 686 Tm (2. MCB & Proteksi) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 664 Tm (- MCB utama sesuai daya, contoh 5500 VA = 25A.) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 646 Tm (- Pisahkan MCB grup: lampu, stopkontak, AC, pompa.) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 628 Tm (- Pasang RCBO/ELCB 30mA untuk proteksi sengatan listrik.) Tj ET
+0 0 0 rg
+BT /F2 13 Tf 1 0 0 1 56 600 Tm (3. Ukuran Kabel \(KHA\)) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 578 Tm (- 1.5mm2 untuk penerangan, maksimal 16A.) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 560 Tm (- 2.5mm2 untuk stopkontak & AC, maksimal 25A.) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 542 Tm (- Gunakan kabel ber-SNI; kabel kekecilan mudah panas.) Tj ET
+0 0 0 rg
+BT /F2 13 Tf 1 0 0 1 56 514 Tm (4. Grounding / Arde) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 492 Tm (- Wajib untuk keamanan & syarat SLO; tahanan < 5 ohm.) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 474 Tm (- Stopkontak harus berarde, terutama di area basah.) Tj ET
+0 0 0 rg
+BT /F2 13 Tf 1 0 0 1 56 446 Tm (5. Keselamatan & Legalitas) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 424 Tm (- Ikuti standar PUIL; matikan sumber saat bekerja.) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 406 Tm (- Urus NIDI + SLO untuk sambungan/pemasangan baru.) Tj ET
+0 0 0 rg
+BT /F1 11 Tf 1 0 0 1 56 388 Tm (- Pekerjaan utama: gunakan teknisi bersertifikat.) Tj ET
+0.45 0.45 0.45 rg
+BT /F1 9 Tf 1 0 0 1 56 354 Tm (\(c\) Gerai Kelistrikan. Panduan edukatif, bukan pengganti) Tj ET
+0.45 0.45 0.45 rg
+BT /F1 9 Tf 1 0 0 1 56 342 Tm (pemeriksaan teknisi bersertifikat.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002334 00000 n 
+0000002404 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2479
+%%EOF

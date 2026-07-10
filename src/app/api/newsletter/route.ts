@@ -1,0 +1,25 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { prisma } from "@/lib/db";
+import { isValidEmail } from "@/lib/mailer";
+import { checkRateLimit, clientIp } from "@/lib/rate-limit";
+import { verifyCaptcha } from "@/lib/captcha";
+
+export const runtime = "nodejs";
+
+export async function POST(req: NextRequest) {
+  if (!(await checkRateLimit(`nl:${clientIp(req)}`, 5, 60 * 60 * 1000)).ok) {
+    return NextResponse.json({ ok: false, error: "Terlalu banyak percobaan." }, { status: 429 });
+  }
+  const body = await req.json().catch(() => ({}));
+  if (typeof body?.website === "string" && body.website) return NextResponse.json({ ok: true }); // honeypot
+  if (!(await verifyCaptcha(body?.token, clientIp(req)))) {
+    return NextResponse.json({ ok: false, error: "Verifikasi gagal." }, { status: 400 });
+  }
+
+  const email = String(body?.email ?? "").trim().toLowerCase();
+  if (!isValidEmail(email)) {
+    return NextResponse.json({ ok: false, error: "Email tidak valid." }, { status: 400 });
+  }
+  await prisma.newsletterSubscriber.upsert({ where: { email }, create: { email }, update: {} });
+  return NextResponse.json({ ok: true });
+}
